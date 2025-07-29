@@ -1,0 +1,47 @@
+name: face_attendance_app
+description: A Flutter app for face-based attendance system with user registration and recognition.
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Face recognition and ML Kit
+  tflite_flutter: ^0.11.0
+  google_mlkit_face_detection: ^0.10.0
+  
+  # Camera functionality
+  camera: ^0.10.5+9
+  image: ^4.1.7
+  
+  # Database
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  get_storage: ^2.1.1
+  
+  # File handling
+  path_provider: ^2.1.1
+  
+  # UI components
+  cupertino_icons: ^1.0.2
+
+  get: ^4.7.2
+  
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/models/
+    - assets/images/
+
