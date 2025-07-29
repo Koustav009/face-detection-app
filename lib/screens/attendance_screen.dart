@@ -6,7 +6,7 @@ import '../models/user_model.dart';
 import '../models/attendance_model.dart';
 import '../services/database_service.dart';
 import '../services/face_recognition_service.dart';
-import '../utils/file_utils.dart';
+// import '../utils/file_utils.dart';
 import '../main.dart';
 
 class AttendanceScreen extends StatefulWidget {
@@ -21,11 +21,11 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   bool _isInitialized = false;
   bool _isProcessing = false;
   bool _isScanning = false;
-  
+
   Timer? _scanTimer;
   User? _lastRecognizedUser;
   DateTime? _lastAttendanceTime;
-  
+
   // Attendance cooldown period (in minutes)
   static const int _attendanceCooldownMinutes = 5;
 
@@ -57,7 +57,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       );
 
       await _controller!.initialize();
-      
+
       if (mounted) {
         setState(() {
           _isInitialized = true;
@@ -73,14 +73,16 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
   void _startScanning() {
     if (_isScanning) return;
-    
+
     setState(() {
       _isScanning = true;
     });
 
     // Scan every 2 seconds
     _scanTimer = Timer.periodic(const Duration(seconds: 2), (timer) {
-      if (!_isProcessing && _controller != null && _controller!.value.isInitialized) {
+      if (!_isProcessing &&
+          _controller != null &&
+          _controller!.value.isInitialized) {
         _captureAndRecognize();
       }
     });
@@ -94,7 +96,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   }
 
   Future<void> _captureAndRecognize() async {
-    if (_isProcessing || _controller == null || !_controller!.value.isInitialized) {
+    if (_isProcessing ||
+        _controller == null ||
+        !_controller!.value.isInitialized) {
       return;
     }
 
@@ -108,8 +112,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       final File imageFile = File(image.path);
 
       // Find matching user
-      final matchedUser = await FaceRecognitionService.instance.findMatchingUser(imageFile);
-      
+      final matchedUser =
+          await FaceRecognitionService.instance.findMatchingUser(imageFile);
+
       if (matchedUser != null) {
         // Check if user already marked attendance recently
         if (_canMarkAttendance(matchedUser)) {
@@ -124,7 +129,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
       // Clean up temporary image
       await imageFile.delete();
-
     } catch (e) {
       print('Error during face recognition: $e');
     } finally {
@@ -151,7 +155,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   Future<void> _markAttendance(User user) async {
     try {
       // Calculate confidence score (simplified - in real app, this would come from face recognition)
-      final confidenceScore = 0.85; // This should come from the actual face matching
+      const confidenceScore =
+          0.85; // This should come from the actual face matching
 
       final attendance = Attendance(
         userId: user.id!,
@@ -167,7 +172,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       });
 
       _showAttendanceSuccess(user);
-
     } catch (e) {
       print('Error marking attendance: $e');
       _showSnackBar('Error marking attendance: $e', isError: true);
@@ -229,8 +233,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
 
   String _formatTime(DateTime dateTime) {
     return '${dateTime.hour.toString().padLeft(2, '0')}:'
-           '${dateTime.minute.toString().padLeft(2, '0')}:'
-           '${dateTime.second.toString().padLeft(2, '0')}';
+        '${dateTime.minute.toString().padLeft(2, '0')}:'
+        '${dateTime.second.toString().padLeft(2, '0')}';
   }
 
   void _showSnackBar(String message, {required bool isError}) {
@@ -271,9 +275,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(16),
-            color: _isScanning 
-                ? Colors.green.shade100 
-                : Colors.grey.shade100,
+            color: _isScanning ? Colors.green.shade100 : Colors.grey.shade100,
             child: Row(
               children: [
                 Icon(
@@ -282,11 +284,13 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  _isScanning 
-                      ? 'Scanning for faces...' 
+                  _isScanning
+                      ? 'Scanning for faces...'
                       : 'Face scanning stopped',
                   style: TextStyle(
-                    color: _isScanning ? Colors.green.shade700 : Colors.grey.shade700,
+                    color: _isScanning
+                        ? Colors.green.shade700
+                        : Colors.grey.shade700,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -307,7 +311,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           // Camera Preview
           Expanded(
             child: _isInitialized && _controller != null
-                ? Container(
+                ? SizedBox(
                     width: double.infinity,
                     child: CameraPreview(_controller!),
                   )
@@ -369,11 +373,14 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                   children: [
                     Expanded(
                       child: ElevatedButton.icon(
-                        onPressed: _isInitialized && !_isScanning ? _startScanning : null,
+                        onPressed: _isInitialized && !_isScanning
+                            ? _startScanning
+                            : null,
                         icon: const Icon(Icons.play_arrow),
                         label: const Text('Start Scanning'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Theme.of(context).colorScheme.primary,
+                          backgroundColor:
+                              Theme.of(context).colorScheme.primary,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 12),
                         ),
@@ -441,4 +448,3 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     );
   }
 }
-

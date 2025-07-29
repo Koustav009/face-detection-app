@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
-import '../models/attendance_model.dart';
+// import '../models/attendance_model.dart';
 import '../services/database_service.dart';
 
 class AttendanceHistoryScreen extends StatefulWidget {
   const AttendanceHistoryScreen({super.key});
 
   @override
-  State<AttendanceHistoryScreen> createState() => _AttendanceHistoryScreenState();
+  State<AttendanceHistoryScreen> createState() =>
+      _AttendanceHistoryScreenState();
 }
 
 class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
   List<Map<String, dynamic>> _todayAttendance = [];
   List<User> _allUsers = [];
   bool _isLoading = true;
-  String _selectedFilter = 'today';
+  // final String _selectedFilter = 'today';
 
   @override
   void initState() {
@@ -28,7 +29,8 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
     });
 
     try {
-      final todayAttendance = await DatabaseService.instance.getTodayAttendance();
+      final todayAttendance =
+          await DatabaseService.instance.getTodayAttendance();
       final allUsers = await DatabaseService.instance.getAllUsers();
 
       setState(() {
@@ -57,16 +59,16 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
   String _formatDateTime(int timestamp) {
     final dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
     return '${dateTime.day.toString().padLeft(2, '0')}/'
-           '${dateTime.month.toString().padLeft(2, '0')}/'
-           '${dateTime.year} '
-           '${dateTime.hour.toString().padLeft(2, '0')}:'
-           '${dateTime.minute.toString().padLeft(2, '0')}';
+        '${dateTime.month.toString().padLeft(2, '0')}/'
+        '${dateTime.year} '
+        '${dateTime.hour.toString().padLeft(2, '0')}:'
+        '${dateTime.minute.toString().padLeft(2, '0')}';
   }
 
   String _formatTime(int timestamp) {
     final dateTime = DateTime.fromMillisecondsSinceEpoch(timestamp);
     return '${dateTime.hour.toString().padLeft(2, '0')}:'
-           '${dateTime.minute.toString().padLeft(2, '0')}';
+        '${dateTime.minute.toString().padLeft(2, '0')}';
   }
 
   Widget _buildStatsCard() {
@@ -80,8 +82,8 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
             Text(
               'Today\'s Statistics',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
             const SizedBox(height: 16),
             Row(
@@ -118,7 +120,8 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
     );
   }
 
-  Widget _buildStatItem(String label, String value, IconData icon, Color color) {
+  Widget _buildStatItem(
+      String label, String value, IconData icon, Color color) {
     return Column(
       children: [
         Icon(icon, color: color, size: 32),
@@ -180,8 +183,8 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
             child: Text(
               'Today\'s Attendance',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
           ),
           ListView.separated(
@@ -243,8 +246,8 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
             child: Text(
               'Registered Users',
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+                    fontWeight: FontWeight.bold,
+                  ),
             ),
           ),
           if (_allUsers.isEmpty)
@@ -282,13 +285,13 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
 
                 return ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: hasAttendanceToday 
-                        ? Colors.green.shade100 
+                    backgroundColor: hasAttendanceToday
+                        ? Colors.green.shade100
                         : Colors.grey.shade100,
                     child: Icon(
                       Icons.person,
-                      color: hasAttendanceToday 
-                          ? Colors.green.shade700 
+                      color: hasAttendanceToday
+                          ? Colors.green.shade700
                           : Colors.grey.shade600,
                     ),
                   ),
@@ -303,8 +306,8 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: hasAttendanceToday 
-                          ? Colors.green.shade100 
+                      color: hasAttendanceToday
+                          ? Colors.green.shade100
                           : Colors.red.shade100,
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -313,8 +316,8 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: hasAttendanceToday 
-                            ? Colors.green.shade700 
+                        color: hasAttendanceToday
+                            ? Colors.green.shade700
                             : Colors.red.shade700,
                       ),
                     ),
@@ -366,4 +369,3 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
     );
   }
 }
-

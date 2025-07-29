@@ -299,7 +299,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                 // Show capture button
                 Container(
                   width: double.infinity,
-                  height: 200,
+                  height: 300,
                   decoration: BoxDecoration(
                     color: Colors.grey[100],
                     borderRadius: BorderRadius.circular(12),
