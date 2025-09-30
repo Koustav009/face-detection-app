@@ -1,7 +1,9 @@
+import 'dart:developer';
 import 'dart:io';
 import 'dart:convert';
 // import 'dart:typed_data';
 // import 'package:flutter/services.dart';
+import 'package:firebase_ml_model_downloader/firebase_ml_model_downloader.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 import 'package:image/image.dart' as img;
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
@@ -18,10 +20,34 @@ class FaceRecognitionService {
   bool _isInitialized = false;
   static const double _similarityThreshold = 0.6;
 
+  Future<File> loadModel() async {
+    final model = await FirebaseModelDownloader.instance.getModel(
+      "blazeface-model", // The name you set in Firebase Console
+      FirebaseModelDownloadType.latestModel, // always fetch latest
+      FirebaseModelDownloadConditions(
+        // androidRequireWifi: true,   // only download on WiFi
+        // iosAllowCellularAccess: false,
+        // iosAllowBackgroundDownloading: true,
+        iosAllowsCellularAccess: true,
+        iosAllowsBackgroundDownloading: true,
+        androidWifiRequired: false,
+        androidDeviceIdleRequired: true,
+        androidChargingRequired: false,
+      ),
+    );
+
+    // model.file is the local path to the .tflite file
+    log('Model downloaded to: ${model.file.path}');
+    return model.file;
+  }
+
   Future<void> initialize() async {
     try {
-      _interpreter =
-          await Interpreter.fromAsset('assets/models/facenet.tflite');
+      File model = await loadModel();
+      _interpreter = Interpreter.fromFile(model);
+      // _interpreter =
+      //     await Interpreter.fromAsset('assets/models/facenet.tflite');
+
       _isInitialized = true;
       print('Face recognition initialized.');
     } catch (e) {

@@ -1,4 +1,4 @@
-package com.example.face_test01
+package com.koustav.facedetector
 
 import io.flutter.embedding.android.FlutterActivity
 

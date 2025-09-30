@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "844012156065",
+    "project_id": "face-detection-a601b",
+    "storage_bucket": "face-detection-a601b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:844012156065:android:fc218bca3916be5dc9ace0",
+        "android_client_info": {
+          "package_name": "com.example.face_test01"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCA7qEzBbq-AW9o-89Cjptno0Hwl-fw67A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:844012156065:android:2b799ad7301d829dc9ace0",
+        "android_client_info": {
+          "package_name": "com.koustav.facedetector"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCA7qEzBbq-AW9o-89Cjptno0Hwl-fw67A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
